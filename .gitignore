@@ -1,0 +1,94 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Database
+*.db
+*.db-journal
+data/*.db
+data/*.db.backup_*
+backend/data/*.db
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+/tmp/
+data/logs/
+backend/data/logs/
+backend/data/pdfs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dist/
+build/
+
+# Import files
+aliexpress-categorized-*.json
+import_preview_*.json
+
+# Backups
+*.backup
+*.bak
+data/backups/
+data/archive/
+
+# Test files
+scripts/test/
+backend/tests/detailed_comparison*.py
+
+# Temporary/experimental
+tmp/
+gpt5/
+experiments/
+process_aliexpress.py
+test_*.py
+
+# AliExpress import test data (don't commit temporary files)
+data/aliexpress_uploads/
+data/aliexpress_jobs/
+data/amazon_uploads/
+data/amazon_jobs/
+backend/data/logs/imports/
+backend/data/pdfs/
+
+# User uploaded images (don't commit user uploads)
+backend/uploads/images/

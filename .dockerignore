@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+*.coverage
+htmlcov/
+backend/venv/
+backend/.venv/
+
+# Node
+frontend/node_modules/
+frontend/build/
+frontend/.vite/
+frontend/coverage/
+*.log
+npm-debug.log*
+
+# Data & Uploads (mounted as volumes)
+data/
+backend/uploads/
+
+# Git
+.git/
+.gitignore
+.github/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Temp files
+tmp/
+*.tmp
+.DS_Store
+
+# Large files
+*.db-shm
+*.db-wal
+aliexpress-categorized-*.json
+
+# MCP server (separate concern)
+mcp_server/
+
+# Scripts
+scripts/

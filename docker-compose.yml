@@ -1,0 +1,83 @@
+services:
+  inventory-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - VITE_FRONTEND_API_KEY=${FRONTEND_API_KEY:-sk_frontend_dev_key}
+    image: inventory-system:latest
+    container_name: inventory-system
+    ports:
+      - "${HOST_PORT:-8080}:8080"  # Single port - nginx proxies to backend internally
+    environment:
+
+      # Database
+      - DATABASE_URL=sqlite:////app/data/inventory.db
+
+      # AI Provider (set one of: azure, openai, ollama)
+      - OPENAI_PROVIDER=${OPENAI_PROVIDER:-azure}
+
+      # Azure OpenAI (when OPENAI_PROVIDER=azure)
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT:-}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY:-}
+      - AZURE_OPENAI_DEPLOYMENT=${AZURE_OPENAI_DEPLOYMENT:-}
+      - AZURE_OPENAI_API_VERSION=${AZURE_OPENAI_API_VERSION:-2024-12-01-preview}
+
+      # OpenAI (when OPENAI_PROVIDER=openai)
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+
+      # Ollama (when OPENAI_PROVIDER=ollama)
+      # Use host.docker.internal for Ollama running on host machine
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3:8b}
+
+      # AI Configuration
+      - AI_MAX_RETRIES=${AI_MAX_RETRIES:-3}
+      - AI_RETRY_DELAY=${AI_RETRY_DELAY:-2}
+      - AI_BATCH_SIZE=${AI_BATCH_SIZE:-10}
+      - AI_REQUEST_TIMEOUT=${AI_REQUEST_TIMEOUT:-30}
+      - AI_MAX_TOKENS_CATEGORIZATION=${AI_MAX_TOKENS_CATEGORIZATION:-500}
+      - AI_MAX_TOKENS_ORDER_PARSING=${AI_MAX_TOKENS_ORDER_PARSING:-16000}
+      - AI_MAX_TOKENS_ITEM_PARSING=${AI_MAX_TOKENS_ITEM_PARSING:-500}
+      - AI_TEMPERATURE=${AI_TEMPERATURE:-0.0}
+
+      # Frontend Authentication (change in production!)
+      - FRONTEND_API_KEY=${FRONTEND_API_KEY:-sk_frontend_dev_key}
+
+      # Agent API Keys (change in production!)
+      - AGENT_API_KEY_READONLY=${AGENT_API_KEY_READONLY:-sk_inv_readonly}
+      - AGENT_API_KEY_STANDARD=${AGENT_API_KEY_STANDARD:-sk_inv_standard}
+      - AGENT_API_KEY_ADMIN=${AGENT_API_KEY_ADMIN:-sk_inv_admin}
+
+      # Settings Encryption
+      - SETTINGS_ENCRYPTION_KEY=${SETTINGS_ENCRYPTION_KEY:-}
+
+    volumes:
+      # Persistent data
+      - ./data:/app/data
+
+      # Uploaded images
+      - ./backend/uploads:/app/backend/uploads
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+# Optional: Ollama service (uncomment if running Ollama in Docker)
+#  ollama:
+#    image: ollama/ollama:latest
+#    container_name: ollama
+#    ports:
+#      - "11434:11434"
+#    volumes:
+#      - ollama-data:/root/.ollama
+#    restart: unless-stopped
+
+#volumes:
+#  ollama-data:

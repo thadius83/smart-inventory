@@ -1,0 +1,13 @@
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+sqlalchemy>=2.0.0
+pydantic>=2.5.0
+python-dotenv>=1.0.0
+openai>=1.0.0
+python-multipart>=0.0.6
+alembic>=1.12.0
+python-dateutil>=2.8.0
+cryptography>=41.0.0  # For encrypting sensitive settings
+Pillow>=10.0.0  # For image processing and thumbnails
+pdfplumber>=0.10.0  # For PDF parsing
+requests>=2.31.0  # For HTTP requests (Amazon service)
