@@ -168,7 +168,7 @@ class AgentService:
                 'cost_per_unit': item.cost_per_unit,
                 'low_stock_threshold': item.low_stock_threshold,
                 'usage_notes': item.usage_notes,
-                'tags': item.tags,
+                'tags': [tag.name for tag in item.tags] if item.tags else [],
                 'date_added': item.date_added.isoformat() if item.date_added else None,
                 'recent_transactions': [
                     {
